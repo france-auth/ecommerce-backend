@@ -7,7 +7,7 @@ interface IOrderItem {
 }
 
 export interface IOrder extends Document {
-  user: Types.ObjectId;
+  userId: string; // or Types.ObjectId, depending on how you store user ids
   items: IOrderItem[];
   total: number;
   status: "pending" | "paid" | "shipped" | "completed" | "cancelled";
@@ -15,7 +15,7 @@ export interface IOrder extends Document {
 }
 
 const OrderSchema = new Schema<IOrder>({
-  user: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  userId: { type: String, required: true },
   items: [
     {
       product: { type: Schema.Types.ObjectId, ref: "Product", required: true },

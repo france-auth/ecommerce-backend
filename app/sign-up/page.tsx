@@ -1,65 +1,59 @@
-/* "use client";
+"use client";
 
 import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export default function SignupPage() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
   const [error, setError] = useState("");
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError("");
+async function handleSubmit(e: React.FormEvent) {
+  e.preventDefault();
+  setError("");
 
-    const { error } = await authClient.signUp.email({
-      email,
-      password,
-      name,
-    });
+  const result = await authClient.signUp.email({
+    name,
+    email,
+    password,
+  });
 
-    if (error) {
-      setError(error.message);
-      return;
-    }
-
-    // maybe redirect to login
-    window.location.href = "/login";
+  if (result.error) {
+    setError(result.error.message ?? "Failed to create account");
+    return;
   }
 
+  window.location.href = "/login";
+}
+
   return (
-    <form onSubmit={handleSubmit}>
+    <main>
       <h1>Sign up</h1>
-
-      <input
-        type="text"
-        placeholder="Name"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <br />
-
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-      <br />
-
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-      <br />
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
-
-      <button type="submit">Sign up</button>
-    </form>
+      <form onSubmit={handleSubmit}>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Name"
+        />
+        <br />
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email"
+        />
+        <br />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+        />
+        <br />
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        <button type="submit">Create account</button>
+      </form>
+    </main>
   );
 }
- */
